@@ -1,0 +1,83 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Your applications - {{ serviceName }} - GOV.UK 
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/find-your-application"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Your applications</h1>
+
+      <p class="govuk-body">
+        You have {{ data['applications'].length }} applications. Select an application to see its progress.
+      </p>
+
+      {% for app in data['applications'] %}
+
+        {% if app.status == "more-info" %}
+          {% set tagText = "More information needed" %}
+          {% set tagClass = "govuk-tag--red" %}
+        {% elif app.status == "in-progress" %}
+          {% set tagText = "In progress" %}
+          {% set tagClass = "govuk-tag--blue" %}
+        {% elif app.status == "received" %}
+          {% set tagText = "Received" %}
+          {% set tagClass = "govuk-tag--grey" %}
+        {% elif app.status == "decided" %}
+          {% set tagText = "Decision made" %}
+          {% set tagClass = "govuk-tag--green" %}
+        {% endif %}
+
+        {% set statusHtml %}
+          {{ govukTag({ text: tagText, classes: tagClass }) }}
+        {% endset %}
+
+        {{ govukSummaryList({
+          card: {
+            title: { text: app.type },
+            actions: {
+              items: [
+                {
+                  href: "/application/" + app.id,
+                  text: "View",
+                  visuallyHiddenText: app.type
+                }
+              ]
+            }
+          },
+          rows: [
+            {
+              key: { text: "Reference" },
+              value: { text: app.reference }
+            },
+            {
+              key: { text: "Submitted" },
+              value: { text: app.submitted }
+            },
+            {
+              key: { text: "Status" },
+              value: { html: statusHtml }
+            },
+            {
+              key: { text: "What happens next" },
+              value: { text: app.next }
+            }
+          ]
+        }) }}
+
+      {% endfor %}
+
+    </div>
+  </div>
+
+{% endblock %}

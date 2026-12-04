@@ -1,0 +1,96 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ application.type }} - {{ serviceName }} - GOV.UK 
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back to your applications",
+    href: "/your-applications"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% if application.status == "more-info" %}
+    {% set tagText = "More information needed" %}
+    {% set tagClass = "govuk-tag--red" %}
+  {% elif application.status == "in-progress" %}
+    {% set tagText = "In progress" %}
+    {% set tagClass = "govuk-tag--blue" %}
+  {% elif application.status == "received" %}
+    {% set tagText = "Received" %}
+    {% set tagClass = "govuk-tag--grey" %}
+  {% elif application.status == "decided" %}
+    {% set tagText = "Decision made" %}
+    {% set tagClass = "govuk-tag--green" %}
+  {% endif %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if application.status == "more-info" %}
+        {% set bannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            You need to send us more information
+          </h3>
+          <p class="govuk-body">{{ application.next }}</p>
+          <a class="govuk-notification-banner__link" href="#upload">Upload a new photo</a>
+        {% endset %}
+
+        {{ govukNotificationBanner({
+          titleText: "Important",
+          html: bannerHtml
+        }) }}
+      {% endif %}
+
+      <span class="govuk-caption-l">{{ application.reference }}</span>
+      <h1 class="govuk-heading-l">{{ application.type }}</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Submitted" },
+            value: { text: application.submitted }
+          },
+          {
+            key: { text: "Status" },
+            value: { html: govukTag({ text: tagText, classes: tagClass }) }
+          }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <p class="govuk-body">{{ application.next }}</p>
+
+      {% if application.status == "more-info" %}
+
+        {{ govukButton({
+          text: "Upload a new photo",
+          href: "#",
+          attributes: { id: "upload" }
+        }) }}
+
+        {{ govukDetails({
+          summaryText: "If you cannot upload a photo",
+          text: "You can post a printed copy instead. Call the helpline and we will tell you where to send it."
+        }) }}
+
+      {% endif %}
+
+      <h2 class="govuk-heading-m">Progress</h2>
+
+      <ol class="app-timeline">
+        {% for event in application.events | reverse %}
+          <li class="app-timeline__item">
+            <h3 class="govuk-heading-s app-timeline__title">{{ event.text }}</h3>
+            <p class="govuk-body-s app-timeline__date">{{ event.date }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+
+    </div>
+  </div>
+
+{% endblock %}

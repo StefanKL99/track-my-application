@@ -3,4 +3,27 @@
 // https://prototype-kit.service.gov.uk/adding-css-javascript-and-images/
 // 
 
-// Add extra styles here
+.app-timeline {
+  list-style: none;
+  margin: 0 0 govuk-spacing(6);
+  padding: 0;
+}
+
+.app-timeline__item {
+  border-left: 4px solid $govuk-border-colour;
+  margin-left: 8px;
+  padding: 0 0 govuk-spacing(4) govuk-spacing(4);
+}
+
+.app-timeline__item:first-child {
+  border-left-color: govuk-colour("blue");
+}
+
+.app-timeline__title {
+  margin-bottom: govuk-spacing(1);
+}
+
+.app-timeline__date {
+  color: $govuk-secondary-text-colour;
+  margin-bottom: 0;
+}

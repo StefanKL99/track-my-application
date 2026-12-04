@@ -1,0 +1,88 @@
+{% extends "layouts/main.html" %}
+
+
+{% block pageTitle %}
+  {% if errors %}Error: {% endif %}Find your application - {{ serviceName }} - GOV.UK 
+{% endblock %}
+
+{% block containerStart %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/my-start-page"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+      <h1 class="govuk-heading-l">
+        Find your application
+      </h1>
+
+      <form class="form" action="/find-your-application" method="post">
+
+        {{ govukInput({
+            label: {
+              text: "Application reference number",
+              classes: "govuk-label--m"
+            },
+            hint: {
+              text: "For example, PA123456. It's on your confirmation email"
+            },
+            id: "reference",
+            name: "reference",
+            value: data['reference'],
+            classes: "govuk-input--width-10",
+            spellcheck: false,
+            errorMessage: { text: errors.reference } if errors.reference
+          }) }}
+
+          {{ govukDateInput({
+            id: "dob",
+            namePrefix: "dob",
+            fieldset: {
+              legend: {
+                text: "Date of birth",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            hint: {
+              text: "For example, 27 3 1985"
+            },
+            errorMessage: { text: errors.dob } if errors.dob,
+            items: [
+              {
+                name: "day",
+                classes: "govuk-input--width-2" + (" govuk-input--error" if dobFields.day),
+                value: data['dob-day']
+              },
+              {
+                name: "month",
+                classes: "govuk-input--width-2" + (" govuk-input--error" if dobFields.month),
+                value: data['dob-month']
+              },
+              {
+                name: "year",
+                classes: "govuk-input--width-4" + (" govuk-input--error" if dobFields.year),
+                value: data['dob-year']
+              }
+            ]
+          }) }}
+
+        {{ govukButton({
+          text: "Find application"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+
+{% endblock %}
