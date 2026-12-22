@@ -26,7 +26,15 @@ Four screens, kept deliberately small so each one could be built properly.
 3. **Your applications.** A list of four sample applications as summary cards, each with a status tag and a plain English "what happens next" line.
 4. **Application detail.** One template that serves every application. Shows a notification banner and a button when the user needs to act, a status timeline, and a Details component for an edge case.
 
-## How to run it
+## View it online
+ 
+Live prototype: https://track-my-application-rlaj.onrender.com/my-start-page 
+ 
+The prototype is hosted on Render and protected by a password, so nobody mistakes it for a real government service. Please contact me through my portfolio for the password.
+ 
+If the site has not been used for a while, the first page may take a minute to load.
+
+## How to run it locally
 
 You need Node.js installed.
 
@@ -37,6 +45,18 @@ You need Node.js installed.
 5. Open `http://localhost:3000`.
 
 To try the full journey, use any reference in the format of two letters and six digits, such as `PA123456`, and any past date of birth, such as 27 3 1985. The prototype does not check the reference against the sample data, so every valid entry shows the same four applications.
+
+## How it is hosted
+ 
+The Prototype Kit is a Node.js app that builds each page on a server, so it cannot run on static hosting such as GitHub Pages. I host it on Render as a web service connected to this repository.
+ 
+| Setting | Value |
+| --- | --- |
+| Build command | `npm install` |
+| Start command | `npm start` |
+| `NODE_ENV` | `production` |
+| `NODE_VERSION` | `22` |
+| `PASSWORD` | Set privately in Render, never stored in this repository |
 
 ## How I built it, step by step
 
