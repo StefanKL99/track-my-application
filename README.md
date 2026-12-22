@@ -1,8 +1,6 @@
 [README.md](https://github.com/user-attachments/files/35885901/README.md)
 # Track my application
 
-A prototype of a UK Government style service that lets people track the progress of their applications, such as a passport renewal or a Universal Credit claim. Built with the GOV.UK Prototype Kit and the GOV.UK Design System.
-
 This is a design exercise for a UX design interview. It is not a real government service, it is not affiliated with GOV.UK, and all applications and data in it are fictional.
 
 ## The brief
